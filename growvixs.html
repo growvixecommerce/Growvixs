@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowVixs — E-Commerce &amp; IT Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F4D;
+  --navy-light:#16336F;
+  --navy-deep:#071534;
+  --orange:#F5761F;
+  --orange-light:#FF9A47;
+  --bg:#FFFFFF;
+  --bg-soft:#F5F7FB;
+  --ink:#101A33;
+  --muted:#5B6478;
+  --border:#E6E9F0;
+  --font-display:'Poppins',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden;}
+a{color:inherit;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg-soft);}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px;}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px;}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(255,255,255,0.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:box-shadow 0.3s;}
+.logo{display:flex;align-items:baseline;gap:2px;font-family:var(--font-display);font-weight:900;font-size:1.5rem;letter-spacing:-0.5px;}
+.logo .lg-navy{color:var(--navy);}
+.logo .lg-orange{color:var(--orange);}
+.logo .lg-arrow{color:var(--orange);font-size:1.1rem;margin-left:1px;}
+.nav{display:flex;gap:2rem;list-style:none;}
+.nav a{text-decoration:none;color:var(--muted);font-family:var(--font-display);font-weight:600;font-size:0.85rem;transition:color 0.2s;}
+.nav a:hover{color:var(--navy);}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:linear-gradient(135deg,var(--orange),#e6620d);color:#fff;font-family:var(--font-display);font-weight:700;font-size:0.85rem;text-decoration:none;border-radius:8px;border:none;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 6px 18px rgba(245,118,31,0.3);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(245,118,31,0.42);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:#fff;color:var(--navy);font-family:var(--font-display);font-weight:700;font-size:0.85rem;text-decoration:none;border-radius:8px;border:2px solid var(--navy);transition:background 0.2s,color 0.2s;}
+.btn-outline:hover{background:var(--navy);color:#fff;}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:96vh;display:grid;grid-template-columns:1.05fr 0.95fr;align-items:center;gap:3rem;padding:130px 5% 70px;overflow:hidden;background:
+  radial-gradient(ellipse 500px 400px at 8% 90%, rgba(245,118,31,0.06), transparent 60%);}
+.hero-bg-navy{position:absolute;top:0;right:0;width:46%;height:78%;background:linear-gradient(160deg,var(--navy),var(--navy-deep));clip-path:polygon(28% 0,100% 0,100% 100%,0% 100%);z-index:0;}
+.hero-bg-orange{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 130px 130px 0;border-color:transparent var(--orange) transparent transparent;z-index:1;}
+
+.hero-copy{position:relative;z-index:2;}
+.eyebrow-brand{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;}
+.eyebrow-brand .eb-line{width:26px;height:2px;background:var(--navy);}
+.eyebrow-brand span{font-family:var(--font-display);font-weight:700;font-size:0.78rem;letter-spacing:3px;color:var(--navy);text-transform:uppercase;}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.3rem,4.6vw,3.9rem);line-height:1.12;letter-spacing:-1px;margin-bottom:1.3rem;color:var(--navy);}
+.hero h1 .hl-orange{color:var(--orange);}
+.hero-sub{color:var(--muted);font-size:1.03rem;max-width:480px;margin-bottom:2.1rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.6rem;}
+.hero-stats{display:flex;gap:2.4rem;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:1.5rem;}
+.hs-item{display:flex;flex-direction:column;gap:2px;}
+.hs-label{font-family:var(--font-body);font-size:0.76rem;color:var(--muted);}
+.hs-value{font-family:var(--font-display);font-weight:800;font-size:1.7rem;color:var(--navy);}
+
+/* 3D scene */
+.hero-visual{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1rem;}
+.scene-frame{position:relative;width:100%;max-width:430px;aspect-ratio:1/1;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(11,31,77,0.35);border:1px solid rgba(255,255,255,0.08);}
+#hero3d{width:100%;height:100%;}
+#hero3d canvas{display:block;width:100% !important;height:100% !important;}
+.scene-frame.fallback-3d{background:radial-gradient(circle at 50% 45%, rgba(245,118,31,0.25), var(--navy-deep) 75%);}
+.scene-caption{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:600;font-size:0.85rem;color:var(--navy);}
+.scene-caption .sc-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 1.6s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.scene-legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.legend-chip{display:flex;align-items:center;gap:6px;padding:5px 11px;background:var(--bg-soft);border:1px solid var(--border);border-radius:100px;font-size:0.72rem;color:var(--muted);font-weight:500;}
+.legend-dot{width:6px;height:6px;border-radius:50%;}
+
+/* ── ICON STRIP ── */
+.icon-strip{position:relative;z-index:1;padding:70px 5%;background:var(--bg-soft);}
+.strip-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6rem;}
+.strip-item{text-align:center;}
+.strip-circle{width:74px;height:74px;border-radius:50%;background:#fff;border:2px solid var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:0 auto 14px;box-shadow:0 10px 24px -12px rgba(11,31,77,0.25);transition:transform 0.25s,box-shadow 0.25s;}
+.strip-item:hover .strip-circle{transform:translateY(-5px);box-shadow:0 16px 30px -12px rgba(245,118,31,0.35);border-color:var(--orange);}
+.strip-title{font-family:var(--font-display);font-weight:700;font-size:0.92rem;color:var(--navy);margin-bottom:6px;}
+.strip-desc{font-size:0.78rem;color:var(--muted);line-height:1.5;}
+
+/* ── DARK BANNER ── */
+.dark-banner{position:relative;z-index:1;background:linear-gradient(120deg,var(--navy),var(--navy-deep));padding:26px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.db-item{display:flex;align-items:center;gap:12px;justify-content:center;}
+.db-icon{width:38px;height:38px;border-radius:10px;background:rgba(245,118,31,0.15);display:flex;align-items:center;justify-content:center;font-size:1.15rem;color:var(--orange);flex-shrink:0;}
+.db-text{font-family:var(--font-display);font-weight:700;font-size:0.85rem;color:#fff;letter-spacing:0.2px;}
+
+/* ── SECTION COMMON ── */
+.section-label{display:flex;align-items:center;gap:10px;margin-bottom:0.9rem;}
+.section-label .sl-line{width:26px;height:2px;background:var(--orange);}
+.section-label span{font-family:var(--font-display);font-weight:700;color:var(--orange);font-size:0.78rem;letter-spacing:2.5px;text-transform:uppercase;}
+.section-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,2.8vw,2.5rem);letter-spacing:-0.5px;margin-bottom:2.4rem;line-height:1.2;color:var(--navy);}
+
+/* ── SERVICES ── */
+.services{position:relative;z-index:1;padding:100px 5%;}
+.tabs{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:2.6rem;}
+.tab-btn{padding:10px 20px;background:#fff;border:2px solid var(--border);border-radius:10px;color:var(--muted);font-family:var(--font-display);font-weight:600;font-size:0.8rem;cursor:pointer;transition:all 0.2s;}
+.tab-btn:hover{border-color:var(--orange);color:var(--navy);}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.tab-panel{display:none;}
+.tab-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;}
+
+.service-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;transition:border-color 0.3s,box-shadow 0.3s,transform 0.15s;transform-style:preserve-3d;will-change:transform;box-shadow:0 4px 18px -10px rgba(11,31,77,0.1);}
+.service-card:hover{border-color:rgba(245,118,31,0.35);box-shadow:0 22px 40px -18px rgba(245,118,31,0.25);}
+.sc-chip{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px;background:linear-gradient(150deg,#eef1f8,#e2e7f2);border:1px solid var(--border);transform:translateZ(20px);}
+.sc-title{font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:8px;color:var(--navy);}
+.sc-desc{color:var(--muted);font-size:0.87rem;line-height:1.65;}
+.sc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.sc-tag{padding:4px 10px;background:rgba(245,118,31,0.08);border:1px solid rgba(245,118,31,0.25);border-radius:100px;font-size:0.68rem;font-weight:600;color:var(--orange);}
+
+/* ── PLATFORMS ── */
+.all-platforms{position:relative;z-index:1;padding:80px 5%;background:var(--bg-soft);}
+.platforms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:1rem;}
+.platform-chip{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 14px;text-align:center;transition:border-color 0.25s,box-shadow 0.25s;transform-style:preserve-3d;will-change:transform;}
+.platform-chip:hover{border-color:rgba(245,118,31,0.35);box-shadow:0 14px 26px -14px rgba(11,31,77,0.2);}
+.pc-chip{width:38px;height:38px;margin:0 auto 10px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:linear-gradient(150deg,#eef1f8,#e2e7f2);border:1px solid var(--border);transform:translateZ(14px);}
+.pc-name{font-family:var(--font-display);font-weight:700;font-size:0.8rem;color:var(--navy);}
+.pc-cat{color:var(--muted);font-size:0.66rem;margin-top:3px;text-transform:uppercase;letter-spacing:0.5px;}
+
+/* ── ABOUT / DASHBOARD ── */
+.about{position:relative;z-index:1;padding:100px 5%;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center;}
+.about-left>p{color:var(--muted);font-size:1rem;margin-bottom:2rem;line-height:1.8;max-width:480px;}
+.reasons-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;}
+.reason{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;transition:border-color 0.3s;}
+.reason:hover{border-color:rgba(245,118,31,0.3);}
+.reason-icon{font-size:1.3rem;margin-bottom:7px;}
+.reason-title{font-family:var(--font-display);font-weight:700;font-size:0.88rem;margin-bottom:3px;color:var(--navy);}
+.reason-desc{color:var(--muted);font-size:0.77rem;}
+
+.dashboard{background:#fff;border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:0 20px 50px -24px rgba(11,31,77,0.25);}
+.gauge-row{display:flex;align-items:center;gap:1.3rem;padding:16px 0;border-bottom:1px solid var(--border);}
+.gauge-row:last-child{border-bottom:none;}
+.gauge-svg{transform:rotate(-90deg);flex-shrink:0;}
+.gauge-track{fill:none;stroke:#eef1f8;stroke-width:8;}
+.gauge-fill{fill:none;stroke:var(--orange);stroke-width:8;stroke-linecap:round;stroke-dasharray:263.9;stroke-dashoffset:263.9;}
+.gauge-label{font-size:0.8rem;color:var(--muted);margin-bottom:4px;}
+.gauge-value{font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:var(--navy);}
+
+/* ── CONTACT ── */
+.contact{position:relative;z-index:1;padding:100px 5%;display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start;background:var(--bg-soft);}
+.contact-left>p{color:var(--muted);margin-bottom:2rem;line-height:1.8;max-width:460px;}
+.contact-info{display:flex;flex-direction:column;gap:1rem;}
+.ci-item{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:0.92rem;font-weight:500;}
+.ci-item a{text-decoration:none;transition:color 0.2s;}
+.ci-item a:hover{color:var(--orange);}
+.ci-icon{width:36px;height:36px;border-radius:9px;background:rgba(245,118,31,0.12);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+
+.contact-form{background:#fff;border:1px solid var(--border);border-radius:20px;padding:32px;box-shadow:0 20px 50px -26px rgba(11,31,77,0.25);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;}
+.form-group label{font-family:var(--font-display);font-size:0.75rem;font-weight:600;color:var(--navy);}
+.form-group input,.form-group textarea,.form-group select{background:var(--bg-soft);border:1px solid var(--border);border-radius:9px;padding:11px 13px;color:var(--ink);font-family:var(--font-body);font-size:0.9rem;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(245,118,31,0.14);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-submit{width:100%;justify-content:center;padding:13px;font-size:0.92rem;}
+.form-success{display:none;text-align:center;padding:18px;color:var(--orange);font-family:var(--font-display);font-weight:700;font-size:1rem;}
+
+/* ── QUICK CONTACT BAR ── */
+.quick-bar{position:relative;z-index:1;margin:0 5% 60px;background:#fff;border:1px solid var(--border);border-radius:100px;box-shadow:0 20px 50px -24px rgba(11,31,77,0.25);padding:18px 34px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.2rem;}
+.qb-item{display:flex;align-items:center;gap:12px;}
+.qb-icon{width:42px;height:42px;border-radius:50%;background:rgba(245,118,31,0.12);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.qb-label{font-size:0.72rem;color:var(--muted);}
+.qb-value{font-family:var(--font-display);font-weight:800;font-size:1rem;color:var(--navy);}
+.qb-value a{text-decoration:none;}
+.qb-tagline{font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--navy);}
+.qb-tagline span{color:var(--orange);}
+.qb-divider{width:1px;height:34px;background:var(--border);}
+
+/* ── WHATSAPP ── */
+.whatsapp{position:fixed;bottom:26px;right:26px;background:#25d366;color:white;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;box-shadow:0 4px 24px rgba(37,211,102,0.45);z-index:400;transition:transform 0.2s;}
+.whatsapp:hover{transform:scale(1.1);}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;padding:30px 5%;background:var(--navy-deep);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+footer p{color:#a9b3cc;font-size:0.83rem;}
+footer p span{color:var(--orange);font-weight:700;}
+.footer-links{display:flex;gap:1.4rem;}
+.footer-links a{color:#a9b3cc;text-decoration:none;font-size:0.8rem;transition:color 0.2s;}
+.footer-links a:hover{color:var(--orange);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:110px;}
+  .hero-sub{margin-left:auto;margin-right:auto;}
+  .hero-actions,.hero-stats,.eyebrow-brand{justify-content:center;}
+  .hero-bg-navy{width:100%;height:50%;clip-path:polygon(0 0,100% 0,100% 100%,0 60%);}
+  .about,.contact{grid-template-columns:1fr;gap:2.6rem;}
+  .nav{display:none;}
+  .form-row{grid-template-columns:1fr;}
+  .reasons-grid{grid-template-columns:1fr 1fr;}
+  .strip-grid{grid-template-columns:repeat(2,1fr);}
+  .dark-banner{grid-template-columns:1fr 1fr;}
+  .quick-bar{flex-direction:column;align-items:flex-start;border-radius:24px;}
+  .qb-divider{display:none;}
+}
+@media(max-width:560px){
+  .reasons-grid,.strip-grid,.dark-banner{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.2s !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo"><span class="lg-navy">GROW</span><span class="lg-orange">VIXS</span><span class="lg-arrow">↗</span></div>
+  <ul class="nav">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn-primary">Get Quote</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-navy"></div>
+  <div class="hero-bg-orange"></div>
+  <div class="hero-copy">
+    <div class="eyebrow-brand"><span class="eb-line"></span><span>E-Commerce Solutions</span></div>
+    <h1>Build. Launch.<br><span class="hl-orange">Grow.</span> Scale.</h1>
+    <p class="hero-sub">End-to-end E-Commerce &amp; IT solutions — Web, App, Salesforce, Marketplaces &amp; Digital Marketing — to build, grow and scale your business online.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Now →</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs-item"><span class="hs-label">Projects</span><span class="hs-value" data-count="500" data-suffix="+">0</span></div>
+      <div class="hs-item"><span class="hs-label">Stores Built</span><span class="hs-value" data-count="100" data-suffix="+">0</span></div>
+      <div class="hs-item"><span class="hs-label">Brands Grown</span><span class="hs-value" data-count="50" data-suffix="+">0</span></div>
+      <div class="hs-item"><span class="hs-label">Platforms</span><span class="hs-value" data-count="30" data-suffix="+">0</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="scene-frame" id="sceneFrame">
+      <div id="hero3d"></div>
+    </div>
+    <div class="scene-caption"><span class="sc-dot"></span>Connected across 8+ platforms</div>
+    <div class="scene-legend">
+      <span class="legend-chip"><span class="legend-dot" style="background:#ff9900"></span>Amazon</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:#2874f0"></span>Flipkart</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:#95bf47"></span>Shopify</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:#00a1e0"></span>Salesforce</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:#61a6e8"></span>React</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:#45d1fd"></span>Flutter</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:#0081fb"></span>Meta Ads</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:#fbbc05"></span>Google Ads</span>
+    </div>
+  </div>
+</section>
+
+<!-- ICON STRIP -->
+<section class="icon-strip">
+  <div class="strip-grid">
+    <div class="strip-item reveal"><div class="strip-circle">💻</div><div class="strip-title">Web Development</div><div class="strip-desc">Custom, responsive &amp; high-performance websites.</div></div>
+    <div class="strip-item reveal"><div class="strip-circle">🛒</div><div class="strip-title">E-Commerce Development</div><div class="strip-desc">Build powerful online stores that sell more.</div></div>
+    <div class="strip-item reveal"><div class="strip-circle">📋</div><div class="strip-title">Product Listing</div><div class="strip-desc">Accurate, SEO-friendly &amp; optimized listings.</div></div>
+    <div class="strip-item reveal"><div class="strip-circle">📣</div><div class="strip-title">Digital Marketing</div><div class="strip-desc">Google Ads, Meta Ads &amp; social media marketing.</div></div>
+    <div class="strip-item reveal"><div class="strip-circle">📈</div><div class="strip-title">Growth Strategy</div><div class="strip-desc">Smart strategies to grow &amp; scale your business.</div></div>
+  </div>
+</section>
+
+<!-- DARK BANNER -->
+<div class="dark-banner">
+  <div class="db-item"><div class="db-icon">🛡️</div><div class="db-text">Tailored Solutions</div></div>
+  <div class="db-item"><div class="db-icon">🚀</div><div class="db-text">On-Time Delivery</div></div>
+  <div class="db-item"><div class="db-icon">📊</div><div class="db-text">Results Driven</div></div>
+  <div class="db-item"><div class="db-icon">🎧</div><div class="db-text">Dedicated Support</div></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="reveal">
+    <div class="section-label"><span class="sl-line"></span><span>What We Do</span></div>
+    <h2 class="section-title">Everything Your Business Needs to Win Online</h2>
+  </div>
+  <div class="tabs reveal">
+    <button class="tab-btn active" onclick="switchTab(this,'ecom')">E-Commerce</button>
+    <button class="tab-btn" onclick="switchTab(this,'web')">Web Development</button>
+    <button class="tab-btn" onclick="switchTab(this,'app')">App Development</button>
+    <button class="tab-btn" onclick="switchTab(this,'sf')">Salesforce</button>
+    <button class="tab-btn" onclick="switchTab(this,'it')">IT Services</button>
+    <button class="tab-btn" onclick="switchTab(this,'mkt')">Digital Marketing</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-ecom">
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🛍️</div><div class="sc-title">Amazon Account Setup</div><div class="sc-desc">Full seller account creation, brand registry, A+ content, FBA/FBM setup, catalogue and listing optimization.</div><div class="sc-tags"><span class="sc-tag">Amazon</span><span class="sc-tag">FBA</span><span class="sc-tag">A+ Content</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🏪</div><div class="sc-title">Flipkart Seller Account</div><div class="sc-desc">End-to-end Flipkart onboarding, product listing, packaging guidelines, promotions and campaign management.</div><div class="sc-tags"><span class="sc-tag">Flipkart</span><span class="sc-tag">Listing</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">⚡</div><div class="sc-title">Shopify Store Development</div><div class="sc-desc">Custom Shopify themes, app integrations, payment gateways, conversion rate optimization and ongoing support.</div><div class="sc-tags"><span class="sc-tag">Shopify</span><span class="sc-tag">CRO</span><span class="sc-tag">Custom Theme</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🔧</div><div class="sc-title">WooCommerce Store</div><div class="sc-desc">WordPress + WooCommerce stores with custom plugins, payment integration, inventory management and SEO.</div><div class="sc-tags"><span class="sc-tag">WooCommerce</span><span class="sc-tag">WordPress</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">👗</div><div class="sc-title">Meesho &amp; Myntra Selling</div><div class="sc-desc">Complete account setup, catalogue uploads, pricing strategy, promotions and logistics management.</div><div class="sc-tags"><span class="sc-tag">Meesho</span><span class="sc-tag">Myntra</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">💅</div><div class="sc-title">Nykaa &amp; AJIO Onboarding</div><div class="sc-desc">Brand registration, product listing, content creation and seller support for beauty and fashion marketplaces.</div><div class="sc-tags"><span class="sc-tag">Nykaa</span><span class="sc-tag">AJIO</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🏬</div><div class="sc-title">Jiomart &amp; Paytm Mall</div><div class="sc-desc">Seller account creation, product listing, promotional campaigns and order management.</div><div class="sc-tags"><span class="sc-tag">Jiomart</span><span class="sc-tag">Paytm Mall</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🧲</div><div class="sc-title">Magento &amp; BigCommerce</div><div class="sc-desc">Enterprise-grade Magento and BigCommerce development, migration, customization and performance tuning.</div><div class="sc-tags"><span class="sc-tag">Magento</span><span class="sc-tag">BigCommerce</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📦</div><div class="sc-title">Catalogue Management</div><div class="sc-desc">Bulk listing, image editing, keyword-rich descriptions, pricing updates across all platforms.</div><div class="sc-tags"><span class="sc-tag">Bulk Listing</span><span class="sc-tag">SEO</span></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-web">
+    <div class="service-card reveal" data-tilt><div class="sc-chip">⚛️</div><div class="sc-title">React &amp; Next.js Development</div><div class="sc-desc">High-performance web apps and SSR/SSG websites optimized for speed, SEO and scalability.</div><div class="sc-tags"><span class="sc-tag">React</span><span class="sc-tag">Next.js</span><span class="sc-tag">TypeScript</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🌐</div><div class="sc-title">WordPress Development</div><div class="sc-desc">Custom themes, plugins, membership sites, multi-language support and WooCommerce integration.</div><div class="sc-tags"><span class="sc-tag">WordPress</span><span class="sc-tag">Plugins</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🐘</div><div class="sc-title">Laravel &amp; PHP Development</div><div class="sc-desc">Robust backend systems, REST APIs, admin panels and enterprise web applications.</div><div class="sc-tags"><span class="sc-tag">Laravel</span><span class="sc-tag">PHP</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🟩</div><div class="sc-title">Node.js &amp; Express</div><div class="sc-desc">Scalable server-side JavaScript, real-time apps with WebSockets and microservices architecture.</div><div class="sc-tags"><span class="sc-tag">Node.js</span><span class="sc-tag">MongoDB</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🎨</div><div class="sc-title">UI/UX Design</div><div class="sc-desc">User research, wireframing, Figma prototypes and pixel-perfect UI that converts visitors into customers.</div><div class="sc-tags"><span class="sc-tag">Figma</span><span class="sc-tag">Prototyping</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🔍</div><div class="sc-title">SEO &amp; Technical SEO</div><div class="sc-desc">On-page and off-page SEO, Core Web Vitals optimization and technical audits for rankings.</div><div class="sc-tags"><span class="sc-tag">SEO</span><span class="sc-tag">Core Web Vitals</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🏗️</div><div class="sc-title">Custom Web Portals</div><div class="sc-desc">B2B/B2C portals, dashboards, booking systems and data visualization platforms.</div><div class="sc-tags"><span class="sc-tag">B2B Portal</span><span class="sc-tag">Dashboard</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🔒</div><div class="sc-title">Maintenance &amp; Security</div><div class="sc-desc">Ongoing updates, performance monitoring, SSL management, backups and security hardening.</div><div class="sc-tags"><span class="sc-tag">Security</span><span class="sc-tag">Maintenance</span></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-app">
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🦋</div><div class="sc-title">Flutter App Development</div><div class="sc-desc">Cross-platform iOS and Android apps with Flutter — single codebase, native performance, beautiful UI.</div><div class="sc-tags"><span class="sc-tag">Flutter</span><span class="sc-tag">iOS</span><span class="sc-tag">Android</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">⚛️</div><div class="sc-title">React Native Apps</div><div class="sc-desc">Cross-platform mobile apps with shared code, native modules and seamless platform integrations.</div><div class="sc-tags"><span class="sc-tag">React Native</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🍎</div><div class="sc-title">iOS App Development</div><div class="sc-desc">Native Swift and Objective-C apps for iPhone and iPad with App Store submission and support.</div><div class="sc-tags"><span class="sc-tag">Swift</span><span class="sc-tag">App Store</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🤖</div><div class="sc-title">Android App Development</div><div class="sc-desc">Native Kotlin and Java Android apps optimized for all screen sizes with Play Store deployment.</div><div class="sc-tags"><span class="sc-tag">Kotlin</span><span class="sc-tag">Play Store</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🛒</div><div class="sc-title">E-Commerce Mobile Apps</div><div class="sc-desc">Dedicated shopping apps connected to your store with push notifications and payments.</div><div class="sc-tags"><span class="sc-tag">Shopping App</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📊</div><div class="sc-title">App Analytics &amp; ASO</div><div class="sc-desc">App Store Optimization, analytics integration, crash reporting and A/B testing.</div><div class="sc-tags"><span class="sc-tag">ASO</span><span class="sc-tag">Firebase</span></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-sf">
+    <div class="service-card reveal" data-tilt><div class="sc-chip">☁️</div><div class="sc-title">Salesforce Implementation</div><div class="sc-desc">End-to-end Salesforce CRM implementation, data migration, custom object setup and workflow automation.</div><div class="sc-tags"><span class="sc-tag">Salesforce</span><span class="sc-tag">CRM</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🏢</div><div class="sc-title">Sales Cloud</div><div class="sc-desc">Lead management, opportunity tracking, forecasting and pipeline automation in Sales Cloud.</div><div class="sc-tags"><span class="sc-tag">Sales Cloud</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🎧</div><div class="sc-title">Service Cloud</div><div class="sc-desc">Customer support portals, case management, Omni-Channel routing and Knowledge Base setup.</div><div class="sc-tags"><span class="sc-tag">Service Cloud</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📣</div><div class="sc-title">Marketing Cloud</div><div class="sc-desc">Email journeys, customer segmentation, automation and analytics reporting in Marketing Cloud.</div><div class="sc-tags"><span class="sc-tag">Marketing Cloud</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🔗</div><div class="sc-title">Salesforce Integration</div><div class="sc-desc">Connect Salesforce with ERP, e-commerce, billing and third-party apps via REST API or MuleSoft.</div><div class="sc-tags"><span class="sc-tag">API</span><span class="sc-tag">MuleSoft</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">⚙️</div><div class="sc-title">Apex &amp; Lightning Development</div><div class="sc-desc">Custom Apex triggers, Lightning Web Components and complex business logic implementation.</div><div class="sc-tags"><span class="sc-tag">Apex</span><span class="sc-tag">LWC</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📈</div><div class="sc-title">CRM Analytics</div><div class="sc-desc">Einstein Analytics dashboards, custom reports and business intelligence within Salesforce.</div><div class="sc-tags"><span class="sc-tag">Einstein</span><span class="sc-tag">Dashboards</span></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-it">
+    <div class="service-card reveal" data-tilt><div class="sc-chip">☁️</div><div class="sc-title">Cloud Solutions</div><div class="sc-desc">Cloud infrastructure setup, migration, DevOps pipelines and cost optimization on AWS, Azure and GCP.</div><div class="sc-tags"><span class="sc-tag">AWS</span><span class="sc-tag">Azure</span><span class="sc-tag">GCP</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🛡️</div><div class="sc-title">Cybersecurity Services</div><div class="sc-desc">Vulnerability assessments, penetration testing, firewall configuration and compliance audits.</div><div class="sc-tags"><span class="sc-tag">VAPT</span><span class="sc-tag">Compliance</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🗄️</div><div class="sc-title">Database Management</div><div class="sc-desc">MySQL, PostgreSQL, MongoDB setup, optimization, replication and performance tuning.</div><div class="sc-tags"><span class="sc-tag">MySQL</span><span class="sc-tag">MongoDB</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🤖</div><div class="sc-title">AI &amp; Automation</div><div class="sc-desc">Workflow automation with RPA, AI chatbots, machine learning integrations and data pipelines.</div><div class="sc-tags"><span class="sc-tag">RPA</span><span class="sc-tag">AI</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🔄</div><div class="sc-title">DevOps &amp; CI/CD</div><div class="sc-desc">Docker, Kubernetes, Jenkins, GitHub Actions — full CI/CD pipelines and infrastructure as code.</div><div class="sc-tags"><span class="sc-tag">Docker</span><span class="sc-tag">Kubernetes</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">💾</div><div class="sc-title">IT Infrastructure &amp; Support</div><div class="sc-desc">Server procurement, network setup, remote IT support and helpdesk services.</div><div class="sc-tags"><span class="sc-tag">Infrastructure</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📊</div><div class="sc-title">ERP &amp; CRM Solutions</div><div class="sc-desc">Implementation and customization of ERPs (SAP, Odoo, Tally) and CRMs (Zoho, HubSpot).</div><div class="sc-tags"><span class="sc-tag">ERP</span><span class="sc-tag">CRM</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📡</div><div class="sc-title">API Development</div><div class="sc-desc">Custom REST and GraphQL APIs, third-party integrations, webhook setup and documentation.</div><div class="sc-tags"><span class="sc-tag">REST API</span><span class="sc-tag">GraphQL</span></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-mkt">
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🎯</div><div class="sc-title">Meta Ads</div><div class="sc-desc">Campaign strategy, audience targeting, creative production and ROAS-focused optimization.</div><div class="sc-tags"><span class="sc-tag">Facebook</span><span class="sc-tag">Instagram</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🔎</div><div class="sc-title">Google Ads &amp; PPC</div><div class="sc-desc">Search, Shopping, Display and YouTube campaigns with conversion tracking and bidding strategy.</div><div class="sc-tags"><span class="sc-tag">Google Ads</span><span class="sc-tag">YouTube</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📧</div><div class="sc-title">Email Marketing</div><div class="sc-desc">Drip campaigns, newsletters, cart abandonment flows and automation via Klaviyo or Mailchimp.</div><div class="sc-tags"><span class="sc-tag">Klaviyo</span><span class="sc-tag">Mailchimp</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📱</div><div class="sc-title">Social Media Management</div><div class="sc-desc">Content calendars, post creation, community management and influencer outreach.</div><div class="sc-tags"><span class="sc-tag">SMM</span><span class="sc-tag">Influencer</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">🎬</div><div class="sc-title">Video &amp; Creative Production</div><div class="sc-desc">Product videos, reels, ad creatives, motion graphics and brand storytelling content.</div><div class="sc-tags"><span class="sc-tag">Video Ads</span><span class="sc-tag">Reels</span></div></div>
+    <div class="service-card reveal" data-tilt><div class="sc-chip">📊</div><div class="sc-title">Analytics &amp; Reporting</div><div class="sc-desc">GA4 setup, custom dashboards, attribution modelling and monthly performance reports.</div><div class="sc-tags"><span class="sc-tag">GA4</span><span class="sc-tag">Attribution</span></div></div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="all-platforms" id="platforms">
+  <div class="reveal">
+    <div class="section-label"><span class="sl-line"></span><span>Platforms We Work With</span></div>
+    <h2 class="section-title">30+ Platforms &amp; Counting</h2>
+  </div>
+  <div class="platforms-grid">
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🛍️</div><div class="pc-name">Amazon</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🏪</div><div class="pc-name">Flipkart</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">⚡</div><div class="pc-name">Shopify</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🔧</div><div class="pc-name">WooCommerce</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">👗</div><div class="pc-name">Meesho</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">👠</div><div class="pc-name">Myntra</div><div class="pc-cat">Fashion</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">💅</div><div class="pc-name">Nykaa</div><div class="pc-cat">Beauty</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🏬</div><div class="pc-name">Jiomart</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">💳</div><div class="pc-name">Paytm Mall</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🧡</div><div class="pc-name">Snapdeal</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🌸</div><div class="pc-name">Glowroad</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">👔</div><div class="pc-name">AJIO</div><div class="pc-cat">Fashion</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🧲</div><div class="pc-name">Magento</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🟦</div><div class="pc-name">BigCommerce</div><div class="pc-cat">E-Commerce</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">☁️</div><div class="pc-name">Salesforce</div><div class="pc-cat">CRM</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">⚛️</div><div class="pc-name">React / Next.js</div><div class="pc-cat">Web Dev</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🌐</div><div class="pc-name">WordPress</div><div class="pc-cat">Web Dev</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🐘</div><div class="pc-name">Laravel</div><div class="pc-cat">Backend</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🟩</div><div class="pc-name">Node.js</div><div class="pc-cat">Backend</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🦋</div><div class="pc-name">Flutter</div><div class="pc-cat">Mobile</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🤖</div><div class="pc-name">Android</div><div class="pc-cat">Mobile</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🍎</div><div class="pc-name">iOS / Swift</div><div class="pc-cat">Mobile</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🟠</div><div class="pc-name">AWS</div><div class="pc-cat">Cloud</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🔵</div><div class="pc-name">Azure</div><div class="pc-cat">Cloud</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🟡</div><div class="pc-name">Google Cloud</div><div class="pc-cat">Cloud</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🐳</div><div class="pc-name">Docker / K8s</div><div class="pc-cat">DevOps</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🎯</div><div class="pc-name">Meta Ads</div><div class="pc-cat">Marketing</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🔍</div><div class="pc-name">Google Ads</div><div class="pc-cat">Marketing</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">📧</div><div class="pc-name">Klaviyo</div><div class="pc-cat">Email</div></div>
+    <div class="platform-chip reveal" data-tilt><div class="pc-chip">🔗</div><div class="pc-name">Zoho / HubSpot</div><div class="pc-cat">CRM</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <div class="section-label"><span class="sl-line"></span><span>Why GrowVixs</span></div>
+    <h2 class="section-title">Your Growth Is<br>Our Only Metric</h2>
+    <p>We're not just a vendor — we're a full-stack technology partner. Whether you're launching your first store or scaling an enterprise IT ecosystem, every decision we make is anchored in your measurable outcomes.</p>
+    <div class="reasons-grid">
+      <div class="reason"><div class="reason-icon">🧠</div><div class="reason-title">Expert Team</div><div class="reason-desc">Certified specialists across every platform</div></div>
+      <div class="reason"><div class="reason-icon">💰</div><div class="reason-title">Affordable Pricing</div><div class="reason-desc">Transparent packages, zero hidden costs</div></div>
+      <div class="reason"><div class="reason-icon">🕐</div><div class="reason-title">24/7 Support</div><div class="reason-desc">Always available when you need us most</div></div>
+      <div class="reason"><div class="reason-icon">📊</div><div class="reason-title">Growth Strategy</div><div class="reason-desc">Data-backed roadmaps for sustained scale</div></div>
+      <div class="reason"><div class="reason-icon">🚀</div><div class="reason-title">Fast Delivery</div><div class="reason-desc">Agile sprints, on-time every time</div></div>
+      <div class="reason"><div class="reason-icon">🔒</div><div class="reason-title">Secure &amp; Reliable</div><div class="reason-desc">Enterprise-grade security standards</div></div>
+    </div>
+  </div>
+
+  <div class="dashboard reveal">
+    <div class="gauge-row">
+      <svg class="gauge-svg" width="88" height="88" viewBox="0 0 100 100"><circle class="gauge-track" cx="50" cy="50" r="42"/><circle class="gauge-fill" cx="50" cy="50" r="42" data-gauge="98"/></svg>
+      <div><div class="gauge-label">Client Satisfaction</div><div class="gauge-value">98%</div></div>
+    </div>
+    <div class="gauge-row">
+      <svg class="gauge-svg" width="88" height="88" viewBox="0 0 100 100"><circle class="gauge-track" cx="50" cy="50" r="42"/><circle class="gauge-fill" cx="50" cy="50" r="42" data-gauge="85"/></svg>
+      <div><div class="gauge-label">Avg. Revenue Growth</div><div class="gauge-value">140%</div></div>
+    </div>
+    <div class="gauge-row">
+      <svg class="gauge-svg" width="88" height="88" viewBox="0 0 100 100"><circle class="gauge-track" cx="50" cy="50" r="42"/><circle class="gauge-fill" cx="50" cy="50" r="42" data-gauge="96"/></svg>
+      <div><div class="gauge-label">On-Time Delivery</div><div class="gauge-value">96%</div></div>
+    </div>
+    <div class="gauge-row">
+      <svg class="gauge-svg" width="88" height="88" viewBox="0 0 100 100"><circle class="gauge-track" cx="50" cy="50" r="42"/><circle class="gauge-fill" cx="50" cy="50" r="42" data-gauge="82"/></svg>
+      <div><div class="gauge-label">Repeat Clients</div><div class="gauge-value">82%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left reveal">
+    <div class="section-label"><span class="sl-line"></span><span>Get In Touch</span></div>
+    <h2 class="section-title">Let's Build Something<br>Great Together</h2>
+    <p>Tell us about your project and we'll put together a custom plan to get you there faster.</p>
+    <div class="contact-info">
+      <div class="ci-item"><span class="ci-icon">📍</span><span>India — serving clients nationwide &amp; globally</span></div>
+      <div class="ci-item"><span class="ci-icon">📞</span><a href="tel:+919548677810">+91 95486 77810</a></div>
+      <div class="ci-item"><span class="ci-icon">📞</span><a href="tel:+917300817172">+91 73008 17172</a></div>
+      <div class="ci-item"><span class="ci-icon">💬</span><a href="https://wa.me/919548677810" target="_blank" rel="noopener">WhatsApp: +91 95486 77810</a></div>
+      <div class="ci-item"><span class="ci-icon">📧</span><a href="mailto:growvixecommerce@gmail.com">growvixecommerce@gmail.com</a></div>
+      <div class="ci-item"><span class="ci-icon">🌐</span><a href="https://www.growvixs.com" target="_blank" rel="noopener">www.growvixs.com</a></div>
+    </div>
+  </div>
+
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="form-group"><label>Your Name</label><input type="text" id="fname" placeholder="Rahul Sharma"></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="fphone" placeholder="+91 98765 43210"></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" id="femail" placeholder="rahul@example.com"></div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select id="fservice">
+        <option value="">Select a service…</option>
+        <optgroup label="E-Commerce">
+          <option>Amazon Account Setup</option><option>Flipkart Seller Account</option><option>Shopify Development</option><option>WooCommerce Store</option><option>Meesho / Myntra Selling</option><option>Nykaa / AJIO Onboarding</option><option>Magento / BigCommerce</option><option>Full E-Commerce Package</option>
+        </optgroup>
+        <optgroup label="Web Development">
+          <option>React / Next.js Development</option><option>WordPress Development</option><option>Laravel / PHP Development</option><option>UI/UX Design</option><option>Custom Web Portal</option>
+        </optgroup>
+        <optgroup label="App Development">
+          <option>Flutter App</option><option>React Native App</option><option>iOS App</option><option>Android App</option>
+        </optgroup>
+        <optgroup label="Salesforce">
+          <option>Salesforce Implementation</option><option>Sales Cloud</option><option>Service Cloud</option><option>Marketing Cloud</option><option>Salesforce Integration</option>
+        </optgroup>
+        <optgroup label="IT Services">
+          <option>Cloud Solutions (AWS/Azure/GCP)</option><option>Cybersecurity</option><option>DevOps / CI-CD</option><option>ERP / CRM Solutions</option><option>AI &amp; Automation</option>
+        </optgroup>
+        <optgroup label="Digital Marketing">
+          <option>Meta Ads</option><option>Google Ads / PPC</option><option>Email Marketing</option><option>Social Media Management</option><option>SEO</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="form-group"><label>Tell Us More</label><textarea id="fmsg" placeholder="Describe your project, platform and goals…"></textarea></div>
+    <button class="btn-primary form-submit" onclick="submitForm()">Send Message →</button>
+    <div class="form-success" id="formSuccess">✅ Message sent! We'll reach out within 24 hours.</div>
+  </div>
+</section>
+
+<!-- QUICK CONTACT BAR -->
+<div class="quick-bar reveal">
+  <div class="qb-item"><div class="qb-icon">🌐</div><div><div class="qb-label">Visit Our Website</div><div class="qb-value"><a href="https://www.growvixs.com" target="_blank" rel="noopener">www.growvixs.com</a></div></div></div>
+  <div class="qb-divider"></div>
+  <div class="qb-item"><div class="qb-icon">📞</div><div><div class="qb-label">Call Us Now</div><div class="qb-value"><a href="tel:+919548677810">+91 9548-67-7810</a></div></div></div>
+  <div class="qb-divider"></div>
+  <div class="qb-tagline">Let's <span>Grow</span> Your Business Online</div>
+</div>
+
+<a href="https://wa.me/919548677810" class="whatsapp" title="Chat on WhatsApp">💬</a>
+
+<footer>
+  <p>© 2025 <span>GROWVIXS</span> — All Rights Reserved</p>
+  <div class="footer-links">
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#platforms">Platforms</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('#tab-' + id + ' .reveal').forEach(el => {
+    el.classList.remove('visible');
+    setTimeout(() => revealObserver.observe(el), 30);
+  });
+}
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.querySelector('.navbar').style.boxShadow = window.scrollY > 10 ? '0 4px 24px rgba(11,31,77,0.12)' : 'none';
+});
+
+function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  if (!name || !email || !phone) { alert('Please fill in name, email and phone.'); return; }
+  document.querySelector('.form-submit').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+function initTilt() {
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = (py - 0.5) * -8;
+      const ry = (px - 0.5) * 8;
+      el.style.transform = 'perspective(700px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(4px)';
+    });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+}
+initTilt();
+
+function animateCount(el) {
+  const target = parseFloat(el.getAttribute('data-count'));
+  const suffix = el.getAttribute('data-suffix') || '';
+  const dur = 1400;
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); countObserver.unobserve(e.target); } });
+}, { threshold: 0.4 });
+document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+const CIRC = 2 * Math.PI * 42;
+document.querySelectorAll('.gauge-fill').forEach(f => f.style.strokeDasharray = CIRC);
+const gaugeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const val = parseFloat(e.target.getAttribute('data-gauge'));
+      const offset = CIRC * (1 - val / 100);
+      requestAnimationFrame(() => {
+        e.target.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.16,.8,.3,1)';
+        e.target.style.strokeDashoffset = offset;
+      });
+      gaugeObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.gauge-fill').forEach(g => gaugeObserver.observe(g));
+
+function fallback3D() {
+  const frame = document.getElementById('sceneFrame');
+  if (frame) frame.classList.add('fallback-3d');
+}
+
+function initHero3D() {
+  const container = document.getElementById('hero3d');
+  if (!container || typeof THREE === 'undefined') { fallback3D(); return; }
+  try {
+    const width = container.clientWidth || 400;
+    const height = container.clientHeight || 400;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    camera.position.set(0, 0, 9);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    container.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0x445577, 1.3));
+    const p1 = new THREE.PointLight(0xF5761F, 2.4, 25); p1.position.set(4, 4, 6); scene.add(p1);
+    const p2 = new THREE.PointLight(0x4f8dff, 1.4, 25); p2.position.set(-4, -3, 5); scene.add(p2);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const coreGeo = new THREE.IcosahedronGeometry(1.3, 1);
+    const coreMat = new THREE.MeshStandardMaterial({ color: 0x0B1F4D, emissive: 0xF5761F, emissiveIntensity: 0.22, metalness: 0.6, roughness: 0.35 });
+    group.add(new THREE.Mesh(coreGeo, coreMat));
+
+    const wireGeo = new THREE.IcosahedronGeometry(1.42, 1);
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0xF5761F, wireframe: true, transparent: true, opacity: 0.4 });
+    const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+    group.add(wireMesh);
+
+    const nodeDefs = [
+      { color: 0xff9900, r: 3.1, speed: 0.42, offset: 0.0, incl: 0.9 },
+      { color: 0x2874f0, r: 3.6, speed: 0.34, offset: 1.1, incl: -1.1 },
+      { color: 0x95bf47, r: 2.8, speed: 0.50, offset: 2.2, incl: 1.2 },
+      { color: 0x00a1e0, r: 3.9, speed: 0.30, offset: 3.3, incl: -0.7 },
+      { color: 0x61a6e8, r: 3.3, speed: 0.44, offset: 4.4, incl: 0.5 },
+      { color: 0x45d1fd, r: 3.5, speed: 0.38, offset: 5.5, incl: -1.0 },
+      { color: 0x0081fb, r: 3.0, speed: 0.47, offset: 0.6, incl: 1.0 },
+      { color: 0xfbbc05, r: 3.7, speed: 0.32, offset: 2.8, incl: -0.6 }
+    ];
+
+    const nodeMeshes = nodeDefs.map(function (n) {
+      const geo = new THREE.SphereGeometry(0.16, 16, 16);
+      const mat = new THREE.MeshStandardMaterial({ color: n.color, emissive: n.color, emissiveIntensity: 0.65, metalness: 0.25, roughness: 0.4 });
+      const mesh = new THREE.Mesh(geo, mat);
+      group.add(mesh);
+
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 0)]);
+      const lineMat = new THREE.LineBasicMaterial({ color: n.color, transparent: true, opacity: 0.35 });
+      const line = new THREE.Line(lineGeo, lineMat);
+      group.add(line);
+
+      return { mesh: mesh, line: line, r: n.r, speed: n.speed, offset: n.offset, incl: n.incl };
+    });
+
+    const starCount = 130;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 14;
+      starPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+      starPos[i * 3 + 2] = (Math.random() - 0.5) * 14 - 3;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.028, transparent: true, opacity: 0.45 });
+    scene.add(new THREE.Points(starGeo, starMat));
+
+    let mouseX = 0, mouseY = 0;
+    container.addEventListener('mousemove', function (e) {
+      const rect = container.getBoundingClientRect();
+      mouseX = ((e.clientX - rect.left) / rect.width - 0.5);
+      mouseY = ((e.clientY - rect.top) / rect.height - 0.5);
+    });
+
+    let t = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!reducedMotion) {
+        t += 0.006;
+        group.rotation.y += 0.0018;
+        wireMesh.rotation.x += 0.001;
+      }
+      nodeMeshes.forEach(function (n) {
+        const angle = t * n.speed * 10 + n.offset;
+        const x = Math.cos(angle) * n.r;
+        const z = Math.sin(angle) * n.r;
+        const y = Math.sin(angle * 0.7) * n.incl;
+        n.mesh.position.set(x, y, z);
+        const pos = n.line.geometry.attributes.position;
+        pos.setXYZ(0, 0, 0, 0);
+        pos.setXYZ(1, x, y, z);
+        pos.needsUpdate = true;
+      });
+      camera.position.x += (mouseX * 1.6 - camera.position.x) * 0.04;
+      camera.position.y += (-mouseY * 1.6 - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', function () {
+      const w = container.clientWidth, h = container.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+  } catch (err) {
+    fallback3D();
+  }
+}
+
+window.addEventListener('load', initHero3D);
+</script>
+</body>
+</html>
